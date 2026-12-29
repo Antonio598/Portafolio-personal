@@ -199,6 +199,11 @@ function startMotion() {
     });
   }
 
+  // Embudo: los puntos caen por orden hasta llegar al sol.
+  if (document.querySelector('[data-funnel]')) {
+    gsap.from('[data-funnel] .dots i', { y: -26, autoAlpha: 0, duration: 0.5, stagger: 0.07, ease: 'power2.out', scrollTrigger: { trigger: '[data-funnel]', start: 'top 75%', once: true } });
+  }
+
   // Cada caso cubre al anterior
   const mm = gsap.matchMedia();
   mm.add('(min-width: 900px) and (min-height: 680px)', () => {

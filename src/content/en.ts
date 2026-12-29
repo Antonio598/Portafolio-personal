@@ -7,7 +7,7 @@ const en: Content = {
   meta: {
     title: 'Israel Antonio Maya Lara, founder of GrowVibe',
     description:
-      'Custom apps, CRMs, AI agents and automations. More than 50 finished projects and over 127 clients across Mexico, Spain and Panama.',
+      'Custom apps, CRMs, AI agents, automations, Meta Ads, Google Ads and sales funnels. More than 50 finished projects and over 127 clients across Mexico, Spain and Panama.',
   },
   skip: 'Skip to content',
   nav: {
@@ -16,6 +16,7 @@ const en: Content = {
     links: [
       { href: '#casos', label: 'Case studies' },
       { href: '#agentes', label: 'AI agents' },
+      { href: '#anuncios', label: 'Ads' },
       { href: '#agencias', label: 'For agencies' },
       { href: '#israel', label: 'About me' },
     ],
@@ -25,7 +26,7 @@ const en: Content = {
   example: 'Illustrative example',
   hero: {
     name: ['Israel', 'Antonio', 'Maya Lara'],
-    lead: 'I build apps, CRMs, AI agents and automations that take the repetitive work off your business.',
+    lead: 'I build apps, CRMs and AI agents that take the repetitive work off your business. And I bring it customers with Meta Ads, Google Ads and funnels.',
     role: 'Founder of GrowVibe. More than 50 finished projects and over 127 clients.',
     cta: 'Message me on WhatsApp',
     second: 'See the case studies',
@@ -201,6 +202,18 @@ const en: Content = {
           ['a', 'We can work on that. Pick a time and we’ll go over it on a call.'],
         ],
       },
+    ],
+  },
+  ads: {
+    title: ['From the ad', 'to the sale'],
+    text: 'I run your Meta Ads and Google Ads campaigns and build the full funnel, so every lead you pay for gets an answer and a follow-up.',
+    cta: 'I want more customers',
+    message: 'Hi Israel, I want to get more customers with ads and a funnel.',
+    steps: [
+      { name: 'Ad', text: 'Campaigns on Facebook, Instagram and Google. I also make the videos and images.' },
+      { name: 'Page', text: 'A page focused on a single offer, where people leave their details or message you.' },
+      { name: 'Follow-up', text: 'An AI agent replies on WhatsApp and the lead is saved in your CRM.' },
+      { name: 'Sale', text: 'Your team talks to people who are already interested. I review the results and adjust the campaign.' },
     ],
   },
   work: {

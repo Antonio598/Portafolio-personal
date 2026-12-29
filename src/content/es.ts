@@ -5,7 +5,7 @@ const es = {
   meta: {
     title: 'Israel Antonio Maya Lara, fundador de GrowVibe',
     description:
-      'Apps, CRMs, agentes de IA y automatizaciones a la medida. Más de 50 proyectos terminados y más de 127 clientes en México, España y Panamá.',
+      'Apps, CRMs, agentes de IA, automatizaciones, Meta Ads, Google Ads y embudos de venta. Más de 50 proyectos terminados y más de 127 clientes en México, España y Panamá.',
   },
   skip: 'Saltar al contenido',
   nav: {
@@ -14,6 +14,7 @@ const es = {
     links: [
       { href: '#casos', label: 'Casos' },
       { href: '#agentes', label: 'Agentes de IA' },
+      { href: '#anuncios', label: 'Anuncios' },
       { href: '#agencias', label: 'Para agencias' },
       { href: '#israel', label: 'Sobre mí' },
     ],
@@ -23,7 +24,7 @@ const es = {
   example: 'Ejemplo ilustrativo',
   hero: {
     name: ['Israel', 'Antonio', 'Maya Lara'],
-    lead: 'Construyo apps, CRMs, agentes de IA y automatizaciones que se encargan del trabajo repetitivo de tu negocio.',
+    lead: 'Construyo apps, CRMs y agentes de IA que hacen el trabajo repetitivo de tu negocio. Y le traigo clientes con Meta Ads, Google Ads y embudos.',
     role: 'Fundador de GrowVibe. Más de 50 proyectos terminados y más de 127 clientes.',
     cta: 'Escríbeme por WhatsApp',
     second: 'Ver los casos',
@@ -207,6 +208,18 @@ const es = {
       voice: boolean;
       chat: [string, string][];
     }[],
+  },
+  ads: {
+    title: ['Del anuncio', 'a la venta'],
+    text: 'Manejo tus campañas de Meta Ads y Google Ads y armo el embudo completo, para que cada contacto que pagas reciba respuesta y seguimiento.',
+    cta: 'Quiero más clientes',
+    message: 'Hola Israel, quiero conseguir más clientes con anuncios y un embudo.',
+    steps: [
+      { name: 'Anuncio', text: 'Campañas en Facebook, Instagram y Google. También hago los videos y las imágenes.' },
+      { name: 'Página', text: 'Una página enfocada en una sola oferta, donde la persona deja sus datos o te escribe.' },
+      { name: 'Seguimiento', text: 'Un agente de IA responde por WhatsApp y el contacto queda guardado en tu CRM.' },
+      { name: 'Venta', text: 'Tu equipo atiende a quien ya está interesado. Reviso los resultados y ajusto la campaña.' },
+    ],
   },
   work: {
     title: ['Más trabajo', 'en marcha'],

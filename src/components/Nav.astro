@@ -23,7 +23,7 @@ const { t } = Astro.props as { t: Content };
   .nav { position: fixed; inset: 0 0 auto; z-index: 10; display: flex; align-items: center; gap: clamp(1rem, 2.4vw, 2.2rem); height: 4.5rem; transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
   .nav--solid { background: var(--bg); }
   .nav--away { transform: translateY(-101%); }
-  .nav a { text-decoration: none; padding-block: 0.6rem; font-size: 1rem; font-weight: 500; }
+  .nav a { text-decoration: none; padding-block: 0.6rem; font-size: 1rem; font-weight: 500; white-space: nowrap; }
   .nav .nav__name { margin-right: auto; }
   .nav__name { flex: none; }
   .nav__name :global(.gv) { height: 2.1rem; width: auto; }
@@ -34,7 +34,7 @@ const { t } = Astro.props as { t: Content };
   nav ul a:hover, .nav__lang:hover { background-size: 100% 2px; }
   .nav .nav__cta { background: var(--fg); color: var(--bg); padding: 0.55rem 1.1rem; border-radius: 99px; }
   .menu { display: none; }
-  @media (max-width: 899px) {
+  @media (max-width: 1099px) {
     .nav { height: 4rem; }
     nav, .nav .nav__lang { display: none; }
     .menu { display: block; }

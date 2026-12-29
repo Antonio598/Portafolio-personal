@@ -1,0 +1,33 @@
+---
+import type { Content } from '../content/es';
+import Title from './Title.astro';
+import WaButton from './WaButton.astro';
+const { t } = Astro.props as { t: Content };
+const a = t.ads;
+// Solo dibuja la forma del embudo; no representa cifras de conversión.
+const puntos = [7, 5, 3, 1];
+---
+<section id="anuncios" class="split block wrap" data-theme="night">
+  <div>
+    <Title lines={a.title} />
+    <p class="intro">{a.text}</p>
+    <WaButton label={a.cta} message={a.message} />
+  </div>
+  <ol data-funnel>
+    {a.steps.map((s, i) => (
+      <li>
+        <span class:list={['dots', i === a.steps.length - 1 && 'sun']} aria-hidden="true">{Array.from({ length: puntos[i] }, () => <i></i>)}</span>
+        <div><h3>{s.name}</h3><p>{s.text}</p></div>
+      </li>
+    ))}
+  </ol>
+</section>
+<style>
+  .intro { max-width: 30rem; margin-block: 1.3rem 1.8rem; font-size: 1.15rem; line-height: 1.5; text-wrap: pretty; }
+  li { display: grid; grid-template-columns: clamp(6.4rem, 15vw, 14rem) minmax(0, 1fr); gap: clamp(1.2rem, 3vw, 3rem); align-items: center; padding-block: 1.1rem; }
+  .dots { display: flex; justify-content: center; gap: 3.2%; }
+  .dots i { width: 11%; aspect-ratio: 1; border-radius: 50%; background: #fff; }
+  .dots.sun i { width: 34%; background: linear-gradient(var(--amber), var(--orange) 55%, var(--ember)); }
+  h3 { font: 800 clamp(1.2rem, 1.8vw, 1.75rem)/1.15 var(--display); font-stretch: 100%; letter-spacing: -0.01em; }
+  li p { max-width: 32rem; margin-top: 0.35rem; color: #dcdcdc; line-height: 1.5; text-wrap: pretty; }
+</style>

@@ -65,7 +65,7 @@ tasks.push(async () => {
   await p.close();
 });
 // Composición: el sol en su espacio, títulos que caben y botón principal a la vista sin bajar.
-for (const [width, height] of [[1920, 950], [1536, 730], [1366, 650], [1280, 720], [1024, 768], [768, 1024], [430, 800], [390, 700], [360, 640], [320, 568]]) tasks.push(async () => {
+for (const [width, height] of [[1920, 950], [1536, 730], [1366, 650], [1280, 720], [1120, 720], [1024, 768], [768, 1024], [430, 800], [390, 700], [360, 640], [320, 568]]) tasks.push(async () => {
   const p = await open('/', { viewport: { width, height } });
   await p.waitForTimeout(1500);
   const mal = await p.evaluate(() => {
@@ -76,6 +76,7 @@ for (const [width, height] of [[1920, 950], [1536, 730], [1366, 650], [1280, 720
       if (s.bottom > caja(h).bottom + 2) out.push('sol fuera de ' + (h.id || h.className));
     }
     if (caja(document.querySelector('.hero .btn')).bottom > innerHeight) out.push('botón fuera de la primera pantalla');
+    for (const e of document.querySelectorAll('.nav a, .btn')) if (caja(e).width && caja(e).height > 64 && !e.querySelector('.gv')) out.push('se parte: ' + e.textContent.trim());
     if (caja(document.querySelector('.hero__name')).top < caja(document.querySelector('.nav')).bottom) out.push('nombre bajo el menú');
     for (const c of document.querySelectorAll('.case')) if (getComputedStyle(c).position === 'sticky' && c.querySelector('.case__in').scrollHeight > innerHeight + 1) out.push('caso cortado: ' + c.querySelector('.name').textContent + ' ' + c.querySelector('.case__in').scrollHeight);
     return out;
@@ -100,7 +101,8 @@ tasks.push(async () => {
   ok(await p.isVisible('.about__text') && await p.isVisible('.case'), 'legible sin JavaScript');
   await p.close();
 });
-if (modo !== 'fluidez') await Promise.all(tasks.map((t) => t().catch((e) => ok(false, String(e).slice(0, 300)))));
+// Seis pestañas a la vez: con todas juntas el navegador de prueba se satura.
+if (modo !== 'fluidez') await Promise.all(Array.from({ length: 6 }, async () => { for (let t; (t = tasks.shift()); ) await t().catch((e) => ok(false, String(e).slice(0, 300))); }));
 // Fluidez, sola para no medir la carga de las demás pruebas.
 if (modo !== 'funciones') {
 const mide = (p) => p.evaluate(async () => {
