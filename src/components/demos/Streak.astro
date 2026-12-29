@@ -1,0 +1,23 @@
+---
+import type { Content } from '../../content/es';
+const { t } = Astro.props as { t: Content };
+const d = t.demos.streak;
+---
+<div class="streak" data-demo="streak" data-day={d.day} data-days={d.days}>
+  <img src="/clientes/reset-alfa.webp" width="560" height="1214" alt={d.alt} loading="lazy" />
+  <div>
+    <p>{d.hint}</p>
+    <div class="cal">{Array.from({ length: 28 }, (_, i) => <button type="button" aria-pressed="false" aria-label={`${d.day} ${i + 1}`}>{i + 1}</button>)}</div>
+    <p class="best" role="status">{d.streak}<b data-streak>0 {d.days}</b></p>
+  </div>
+</div>
+<style>
+  .streak { display: grid; grid-template-columns: minmax(0, 0.8fr) 1fr; gap: 2rem; align-items: center; }
+  img { width: 100%; height: auto; max-height: 72vh; object-fit: contain; filter: grayscale(1) contrast(1.1); border-radius: 1.6rem; border: 1px solid #444; }
+  .cal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-block: 1rem; }
+  button { aspect-ratio: 1.25; min-height: 2.6rem; width: 100%; border: 0; background: #222; font: 700 1rem var(--display); transition: background 0.25s; }
+  button:hover { background: #444; }
+  button[aria-pressed='true'] { background: var(--orange); color: #000; }
+  .best b { display: block; font: 800 clamp(1.8rem, 3vw, 2.6rem)/1.1 var(--display); color: var(--orange); }
+  @media (max-width: 480px) { .streak { grid-template-columns: 1fr; gap: 2rem; } img { width: 62%; order: 2; } .cal { grid-template-columns: repeat(7, 1fr); } button { aspect-ratio: auto; height: 2.75rem; min-width: 0; padding: 0; } }
+</style>

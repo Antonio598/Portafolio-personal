@@ -1,0 +1,59 @@
+---
+import type { Content } from '../content/es';
+import Title from './Title.astro';
+const { t } = Astro.props as { t: Content };
+const r = t.results;
+---
+<section class="results wrap" data-theme="day" data-sun="1.02 0.3 0.24 0.14" data-sun-narrow="1.05 0.16 0.3 0.08">
+  <Title lines={r.title} />
+
+  <div class="res money">
+    <p class="big"><span>{r.money.prefix}</span><span data-count={r.money.value}>{r.money.value.toLocaleString('en-US')}</span><span class="cur">{r.money.suffix}</span></p>
+    <p class="say">{r.money.text}</p>
+  </div>
+
+  <div class="res people">
+    <p class="people__fig"><span>{r.people.from}</span> <span class="people__to">{r.people.to}</span></p>
+    <div class="crowd" aria-hidden="true">
+      {Array.from({ length: 10 }, () => <svg viewBox="0 0 40 100"><circle cx="20" cy="14" r="12" /><path d="M2 100V52a18 18 0 0 1 36 0v48z" /></svg>)}
+    </div>
+    <p class="say">{r.people.text}</p>
+  </div>
+
+  <div class="pair">
+    <div class="res">
+      <p class="mid">{r.hours.value}</p>
+      <div class="units dots" data-units aria-hidden="true"></div>
+      <p class="say">{r.hours.text}</p>
+    </div>
+    <div class="res">
+      <p class="mid">{r.books.value}</p>
+      <div class="units books" data-units aria-hidden="true"></div>
+      <p class="say">{r.books.text}</p>
+    </div>
+  </div>
+</section>
+<style>
+  .results { padding-block: 9rem 6rem; }
+  .res { margin-top: clamp(5rem, 11vw, 9rem); }
+  .say { max-width: 34rem; margin-top: 1.2rem; font-size: 1.25rem; font-weight: 500; line-height: 1.45; text-wrap: pretty; }
+  .big, .mid, .people__fig { font-family: var(--display); font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+  .big { font-size: clamp(3.4rem, 15.5vw, 15rem); font-stretch: 100%; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cur { font-size: 0.32em; margin-left: 0.15em; letter-spacing: 0; }
+  .mid { font-size: clamp(2.4rem, 4.6vw, 4.4rem); font-stretch: 110%; }
+  .people__fig { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: clamp(1.5rem, 4.6vw, 4.4rem); }
+  .people__fig span { font-stretch: 90%; }
+  .people__fig .people__to { --w: 125; font-stretch: calc(var(--w) * 1%); white-space: nowrap; }
+  .crowd { display: flex; flex-direction: row-reverse; justify-content: space-between; gap: 2%; margin-top: 2rem; border-bottom: 3px solid; overflow: hidden; }
+  .crowd svg { width: 8%; fill: currentColor; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(2rem, 7vw, 7rem); }
+  .units { --p: 1; margin-top: 1.6rem; position: relative; width: 100%; }
+  .units::before, .units::after { content: ''; position: absolute; inset: 0; background: currentColor; opacity: 0.14; mask: var(--cell); }
+  .units::after { opacity: 1; clip-path: inset(0 calc((1 - var(--p)) * 100%) 0 0); }
+  /* 25 x 20 = 500 puntos */
+  .dots { aspect-ratio: 25 / 20; --cell: radial-gradient(circle at center, #000 32%, #0000 36%) 0 0 / calc(100% / 25) calc(100% / 20); }
+  /* 100 x 10 = 1,000 líneas */
+  .books { aspect-ratio: 25 / 20; --cell: linear-gradient(#000 0 0) 0 0 / 50% 82% no-repeat; background: none; }
+  .books::before, .books::after { mask: linear-gradient(90deg, #000 45%, #0000 45%) 0 0 / 1% 100%, linear-gradient(#000 84%, #0000 84%) 0 0 / 100% 10%; mask-composite: intersect; }
+  @media (max-width: 800px) { .pair { grid-template-columns: 1fr; } .results { padding-top: 6rem; } }
+</style>

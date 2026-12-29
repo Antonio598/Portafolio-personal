@@ -1,0 +1,30 @@
+---
+import type { Content } from '../../content/es';
+const { t } = Astro.props as { t: Content };
+const d = t.demos.quote;
+---
+<div class="quote" data-demo="quote">
+  <p class="total"><span>{d.total}</span><b>$120,000 MXN</b></p>
+  <div class="pay" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <fieldset>
+    <legend>{d.label}</legend>
+    {d.options.map((n) => <label><input type="radio" name="pagos" value={n} checked={n === 4} /><span>{n}</span></label>)}
+  </fieldset>
+  <p class="total" role="status"><span>{d.each}</span><b class="each" data-each>$30,000 MXN</b></p>
+  <p>{d.reminder}</p>
+</div>
+<style>
+  .quote { display: grid; gap: 1.6rem; }
+  .total { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; }
+  b { font: 700 1.5rem var(--display); }
+  .each { color: var(--orange); font-size: clamp(1.7rem, 3vw, 2.6rem); }
+  .pay { display: flex; gap: 6px; height: clamp(7rem, 24vh, 13rem); }
+  .pay :global(i) { flex: 1; background: linear-gradient(var(--amber), var(--orange) 55%, var(--ember)) fixed; background: var(--orange); }
+  fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  legend { margin-bottom: 0.7rem; padding: 0; }
+  input { position: absolute; opacity: 0; }
+  label span { display: grid; place-items: center; min-width: 3.6rem; height: 3.1rem; border: 2px solid #666; border-radius: 99px; font: 700 1.15rem var(--display); cursor: pointer; }
+  label:hover span { border-color: #fff; }
+  input:checked + span { background: #fff; color: #000; border-color: #fff; }
+  input:focus-visible + span { outline: 3px solid var(--orange); outline-offset: 3px; }
+</style>

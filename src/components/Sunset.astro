@@ -1,0 +1,20 @@
+---
+import type { Content } from '../content/es';
+import Title from './Title.astro';
+const { t } = Astro.props as { t: Content };
+---
+<section class="sunset" data-theme="night" data-theme-shift="0.95">
+  <i data-sun="0.6 0.4 0.3 0.26" data-sun-narrow="0.55 0.34 0.42 0.26" style="top:0"></i>
+  <i data-sun="0.6 0.15 0.3 0.2" data-sun-narrow="0.55 0.2 0.42 0.2" style="top:23%"></i>
+  <i data-sun="0.6 -0.22 0.3 0.14" data-sun-narrow="0.55 -0.2 0.42 0.12" style="top:75%"></i>
+  <div class="in wrap">
+    <Title lines={t.sunset.title} cap="min(6.5rem, 13svh)" />
+    <p>{t.sunset.text}</p>
+  </div>
+</section>
+<style>
+  .sunset { height: 230svh; position: relative; }
+  .sunset > i { position: absolute; height: 25%; width: 1px; }
+  .in { position: sticky; top: 0; height: 100svh; padding-top: 13svh; }
+  p { margin-top: 1.4rem; max-width: 30rem; font-size: 1.3rem; font-weight: 500; line-height: 1.4; }
+</style>

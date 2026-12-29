@@ -1,0 +1,32 @@
+---
+import type { Content } from '../../content/es';
+const { t } = Astro.props as { t: Content };
+const d = t.demos.fuel;
+---
+<div class="fuel" data-demo="fuel" data-ok={d.ok} data-bad={d.bad}>
+  <div class="top">
+    <svg class="qr" viewBox="0 0 9 9" aria-hidden="true"><path d="M0 0h3v3H0zM6 0h3v3H6zM0 6h3v3H0zM4 0h1v2H4zM4 3h2v1H4zM0 4h2v1H0zM3 4h1v1H3zM7 4h2v1H7zM5 5h1v2H5zM7 6h1v1H7zM4 7h1v2H4zM6 8h3v1H6zM8 7h1v1H8z"/><path d="M1 1h1v1H1zM7 1h1v1H7zM1 7h1v1H1z" fill="#fff"/></svg>
+    <div><span>{d.odometer}</span><b class="odo" data-odo>0184800</b></div>
+    <div><span>{d.rate}</span><b>2.5 km/L</b></div>
+  </div>
+  <div class="tanks" aria-hidden="true"><i class="a"></i><i class="l"></i></div>
+  <label><span>{d.km}</span><b data-km>600 km</b><input type="range" name="km" min="100" max="900" step="10" value="600" /></label>
+  <p class="out"><span>{d.allowed}</span><b data-allowed>240 L</b></p>
+  <label><span>{d.loaded}</span><b data-load>310 L</b><input type="range" name="load" min="40" max="400" step="5" value="310" /></label>
+  <p class="status" data-status role="status">{d.bad}</p>
+</div>
+<style>
+  .fuel { display: grid; gap: 1.3rem; }
+  .top { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; }
+  .qr { width: 5rem; height: 5rem; padding: 0.4rem; background: #fff; }
+  .top span { display: block; color: #b5b5b5; font-size: 1rem; }
+  .top b { font: 700 1.5rem var(--display); font-variant-numeric: tabular-nums; }
+  .tanks { display: grid; gap: 5px; }
+  .tanks i { height: clamp(2rem, 5vh, 3.2rem); background: linear-gradient(#fff 0 0) 0 / calc(var(--allowed, .6) * 100%) 100% no-repeat #1c1c1c; }
+  .tanks .l { background-image: linear-gradient(var(--orange) 0 0); background-size: calc(var(--load, .775) * 100%) 100%; }
+  label, .out { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0.2rem 1rem; }
+  label b, .out b { font: 700 1.5rem var(--display); font-variant-numeric: tabular-nums; }
+  input { grid-column: 1 / -1; width: 100%; height: 2rem; accent-color: var(--orange); cursor: grab; }
+  .status { font-weight: 600; font-size: 1.15rem; }
+  .fuel:global(.over) .status { color: var(--orange); }
+</style>

@@ -1,0 +1,36 @@
+---
+import type { Content } from '../../content/es';
+const { t } = Astro.props as { t: Content };
+const d = t.demos.clinic;
+const ys = Array.from({ length: 7 }, (_, i) => 30 + i * 56);
+---
+<div class="clinic" data-demo="clinic" data-booked={d.booked} data-escalated={d.escalated}>
+  <p>{d.hint}</p>
+  <div class="map">
+    <svg viewBox="0 0 400 450" aria-hidden="true" preserveAspectRatio="none">
+      {ys.map((y, i) => <path data-i={i + 1} d={`M70 225C190 225 170 ${y} 300 ${y}`} />)}
+      <path data-i="h" d="M70 225C190 225 170 421 300 421" />
+      <circle class="pulse" r="7" cx="70" cy="225" />
+    </svg>
+    <span class="lois">Lois</span>
+    <div class="sites">
+      {ys.map((_, i) => <button type="button" data-i={i + 1} aria-pressed="false">{d.site} {i + 1}</button>)}
+      <button type="button" data-i="h" aria-pressed="false">{d.human}</button>
+    </div>
+  </div>
+  <p class="status" data-status role="status">{d.idle}</p>
+</div>
+<style>
+  .map { position: relative; height: clamp(22rem, 54vh, 28rem); margin-block: 0.8rem 1.2rem; }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  path { fill: none; stroke: #4a4a4a; stroke-width: 2; vector-effect: non-scaling-stroke; transition: stroke 0.4s; }
+  path.on { stroke: var(--orange); stroke-width: 4; }
+  .pulse { fill: var(--amber); }
+  .lois { position: absolute; left: 0; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 6rem; aspect-ratio: 1; border-radius: 50%; background: linear-gradient(var(--amber), var(--orange) 55%, var(--ember)); color: #000; font: 800 1.4rem var(--display); }
+  .sites { position: absolute; left: 73%; right: 0; inset-block: 0; display: grid; grid-template-rows: repeat(8, 1fr); }
+  button { justify-self: start; background: none; border: 0; padding: 0 0.7rem; min-height: 2.6rem; font-weight: 600; font-size: 1.05rem; white-space: nowrap; border-radius: 99px; }
+  button:hover { color: var(--amber); }
+  button[aria-pressed='true'] { background: var(--orange); color: #000; }
+  .status { font-weight: 600; font-size: 1.15rem; min-height: 3.2em; }
+  @media (max-width: 480px) { .sites { left: 66%; } button { font-size: 0.95rem; padding-inline: 0.5rem; } .lois { width: 4.6rem; font-size: 1.1rem; } }
+</style>

@@ -1,0 +1,28 @@
+---
+import type { Content } from '../content/es';
+import { config } from '../config';
+import { legal } from '../content/legal';
+import Title from './Title.astro';
+import WaButton from './WaButton.astro';
+const { t } = Astro.props as { t: Content };
+---
+<section id="contacto" class="contact wrap" data-theme="day" data-sun="0.7 0.2 0.52 0.17" data-sun-narrow="0.5 0.2 0.6 0.16">
+  <div>
+    <Title lines={t.contact.title} />
+    <p class="say">{t.contact.text}</p>
+    <WaButton label={t.contact.cta} message={t.waMessage} />
+    {config.correo && <p><a href={`mailto:${config.correo}`}>{config.correo}</a></p>}
+  </div>
+  <footer>
+    <span>{t.contact.footer}</span>
+    <a href={t.otherLang.href} lang={t.otherLang.code}>{t.otherLang.label}</a>
+    {legal.map((l) => <a href={`/${l.slug}`} hreflang="es">{t.lang === 'es' ? l.es : l.en}</a>)}
+    <a href="#top">{t.contact.top}</a>
+  </footer>
+</section>
+<style>
+  .contact { min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; padding-top: 16svh; }
+  .say { max-width: 28rem; margin-block: 1.6rem 2rem; font-size: 1.3rem; font-weight: 500; line-height: 1.4; }
+  footer { display: flex; flex-wrap: wrap; gap: 0.3rem 2rem; padding-block: 4rem 1.4rem; font-weight: 500; font-size: 1rem; }
+  footer span { flex-basis: 100%; }
+</style>

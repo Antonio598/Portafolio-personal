@@ -1,0 +1,31 @@
+---
+import type { Content } from '../../content/es';
+const { t } = Astro.props as { t: Content };
+const d = t.demos.policy;
+const w = [70, 92, 55, 84, 96, 40, 88, 62];
+---
+<div class="policy" data-demo="policy" data-again={d.again}>
+  <div class="doc">
+    <p>{d.doc}</p>
+    <div aria-hidden="true">{w.map((x, i) => <i class:list={{ hot: i % 2 }} style={`width:${x}%`}></i>)}</div>
+    <span class="scan" aria-hidden="true"></span>
+  </div>
+  <div>
+    <dl>{d.fields.map(([k, v]) => <div><dt>{k}</dt><dd data-val>{v}</dd></div>)}</dl>
+    <p class="done" data-done>{d.done}</p>
+    <button type="button" class="act">{d.button}</button>
+  </div>
+</div>
+<style>
+  .policy { display: grid; grid-template-columns: 0.8fr 1fr; gap: 2rem; align-items: center; }
+  .doc { position: relative; background: #fff; color: #000; aspect-ratio: 0.72; padding: 12% 11%; font-weight: 600; transform: rotate(-3deg); }
+  .doc i { display: block; height: 0.55rem; margin-top: 7%; background: #d0d0d0; }
+  .doc i.hot { background: #000; }
+  .scan { position: absolute; left: -6%; right: -6%; top: 0; height: 4px; background: var(--orange); opacity: 0; }
+  dt { color: #b5b5b5; font-size: 1rem; }
+  dd { --fill: 1; font: 700 1.3rem/1.2 var(--display); margin-bottom: 1.1rem; clip-path: inset(0 calc((1 - var(--fill)) * 100%) 0 0); }
+  .done { color: var(--orange); font-weight: 600; }
+  .act { margin-top: 0.9rem; min-height: 2.9rem; padding: 0.5rem 1.2rem; border: 2px solid #fff; border-radius: 99px; background: none; font-weight: 600; }
+  .act:hover { background: #fff; color: #000; }
+  @media (max-width: 480px) { .policy { grid-template-columns: 1fr; } .doc { width: 60%; } }
+</style>

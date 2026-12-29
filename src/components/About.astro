@@ -1,0 +1,27 @@
+---
+import type { Content } from '../content/es';
+import { config } from '../config';
+import Title from './Title.astro';
+const { t } = Astro.props as { t: Content };
+const links = [
+  { href: config.fiverr, label: 'Fiverr' },
+  { href: config.upwork, label: 'Upwork' },
+].filter((l) => l.href);
+---
+<section id="israel" class="about wrap" data-theme="day" data-sun="0.5 -0.5 0.3 0" data-sun-narrow="0.5 -0.5 0.3 0">
+  <Title lines={t.about.title} cap="9rem" />
+  <div class:list={['cols', config.foto && 'has-photo']}>
+    <p class="about__text">{(t.about.text.match(/\S+(?: \S+)?/g) ?? []).map((w) => <><span class="word">{w}</span>{' '}</>)}</p>
+    {config.foto && <img src={config.foto} alt={t.about.photoAlt} loading="lazy" />}
+  </div>
+  {links.length > 0 && <ul>{links.map((l) => <li><a href={l.href} target="_blank" rel="noopener">{l.label}</a></li>)}</ul>}
+</section>
+<style>
+  .about { padding-block: clamp(8rem, 16vw, 14rem) 8rem; }
+  .about__text { margin-top: 3rem; max-width: 62rem; font-size: clamp(1.5rem, 2.9vw, 2.7rem); line-height: 1.32; font-weight: 500; letter-spacing: -0.01em; }
+  .has-photo { display: grid; gap: 3rem; align-items: start; }
+  img { filter: grayscale(1); width: 100%; margin-top: 3rem; }
+  ul { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin-top: 2.5rem; }
+  a { display: inline-block; padding-block: 0.6rem; font-size: 1.25rem; font-weight: 600; text-underline-offset: 0.3em; }
+  @media (min-width: 900px) { .has-photo { grid-template-columns: 1.7fr 1fr; } }
+</style>

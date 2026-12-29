@@ -1,0 +1,23 @@
+---
+import type { Content } from '../content/es';
+import Title from './Title.astro';
+import WaButton from './WaButton.astro';
+const { t } = Astro.props as { t: Content };
+const g = t.agencies;
+---
+<section id="agencias" class="agencies" data-theme="night">
+  <i data-sun="0.86 -0.1 0.12 0.2 0" data-sun-narrow="0.86 -0.1 0.13 0.14 0" style="top:0;height:1px"></i>
+  <i data-sun="0.86 0.31 0.12 0.2 1" data-sun-narrow="0.84 0.19 0.13 0.14 1" style="top:40%;height:1px"></i>
+  <i data-sun="0.86 0.31 0.12 0.2 1" data-sun-narrow="0.84 0.19 0.13 0.14 1" style="top:70%;height:1px"></i>
+  <div class="in wrap">
+    <Title lines={g.title} />
+    <p>{g.text}</p>
+    <WaButton label={g.cta} message={g.message} />
+  </div>
+</section>
+<style>
+  .agencies { position: relative; height: 190svh; }
+  .agencies > i { position: absolute; width: 1px; }
+  .in { position: sticky; top: 0; min-height: 100svh; padding-top: 14svh; }
+  p { max-width: 38rem; margin-block: 1.6rem 2rem; font-size: 1.25rem; text-wrap: pretty; }
+</style>

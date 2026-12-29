@@ -1,0 +1,56 @@
+---
+import type { Content } from '../content/es';
+import Title from './Title.astro';
+const { t } = Astro.props as { t: Content };
+const a = t.agents;
+---
+<section id="agentes" class="agents wrap" data-theme="night" data-sun="0.8 -0.34 0.3 0.08" data-sun-narrow="0.7 -0.3 0.36 0.05">
+  <Title lines={a.title} />
+  <p class="intro">{a.text}</p>
+  <div class="agents__stage">
+    <div role="tablist" aria-label={t.nav.links[1].label} aria-orientation="vertical">
+      {a.items.map((x, i) => (
+        <button role="tab" id={`tab-${x.id}`} aria-controls={`panel-${x.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i ? -1 : 0} type="button">
+          <b>{x.name}</b><span>{x.kind}</span>
+        </button>
+      ))}
+    </div>
+    <div>
+      {a.items.map((x, i) => (
+        <div role="tabpanel" id={`panel-${x.id}`} aria-labelledby={`tab-${x.id}`} hidden={i > 0}>
+          <p>{x.text}</p>
+          {x.voice && <div class="wave" aria-hidden="true">{Array.from({ length: 48 }, (_, k) => <i style={`--h:${(0.2 + 0.8 * Math.abs(Math.sin(k * 1.7) * Math.cos(k * 0.45))).toFixed(2)};--d:${(k * 0.07).toFixed(2)}s`}></i>)}</div>}
+          <ul class="chat">
+            {x.chat.map(([who, m]) => <li class={`msg ${who}`}><span class="vh">{who === 'a' ? a.agent : a.client}: </span>{m}</li>)}
+          </ul>
+          <p class="foot"><button type="button" class="replay">{a.play}</button><span class="note">{t.example}</span></p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .agents { padding-block: clamp(7rem, 14vw, 12rem); }
+  .intro { margin-top: 1.4rem; font-size: 1.3rem; }
+  .agents__stage { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 7vw, 8rem); margin-top: 4rem; }
+  .agents__stage > * { min-width: 0; }
+  [role='tab'] { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 1rem 0; color: #b5b5b5; transition: color 0.3s; }
+  [role='tab'] b { display: block; font: 700 clamp(1.5rem, 2.7vw, 2.5rem)/1.1 var(--display); font-stretch: 75%; transition: font-stretch 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); white-space: nowrap; }
+  [role='tab'] span { font-size: 1rem; }
+  [role='tab']:hover { color: #fff; }
+  [role='tab'][aria-selected='true'] { color: #fff; }
+  [role='tab'][aria-selected='true'] b { color: var(--orange); font-stretch: 105%; }
+  .vh { position: absolute; clip-path: inset(50%); }
+  .chat { display: grid; gap: 0.6rem; margin-top: 1.6rem; }
+  .msg { max-width: 82%; padding: 0.8rem 1.15rem; border-radius: 1.3rem; line-height: 1.4; }
+  .c { justify-self: start; background: #262626; border-bottom-left-radius: 0.2rem; transform-origin: 0 100%; }
+  .a { justify-self: end; background: var(--orange); color: #000; font-weight: 500; border-bottom-right-radius: 0.2rem; transform-origin: 100% 100%; }
+  .wave { display: flex; align-items: center; gap: 3px; height: 4.5rem; margin-top: 1.4rem; }
+  .wave i { flex: 1; height: calc(var(--h) * 100%); background: var(--orange); transform: scaleY(0.12); }
+  .talking .wave i { animation: talk 0.9s calc(var(--d) * -1) ease-in-out infinite alternate; }
+  @keyframes talk { to { transform: scaleY(1); } }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.4rem; margin-top: 1.5rem; }
+  .replay { min-height: 2.9rem; padding: 0.5rem 1.2rem; border: 2px solid #fff; border-radius: 99px; background: none; font-weight: 600; }
+  .replay:hover { background: #fff; color: #000; }
+  @media (max-width: 860px) { .agents__stage { grid-template-columns: 1fr; } [role='tab'] { padding-block: 0.7rem; } }
+</style>

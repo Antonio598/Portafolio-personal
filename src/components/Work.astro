@@ -1,0 +1,32 @@
+---
+import type { Content } from '../content/es';
+import Title from './Title.astro';
+const { t } = Astro.props as { t: Content };
+---
+<section class="work wrap" data-theme="night">
+  <Title lines={t.work.title} />
+  <div class="rows">
+    {t.work.items.map((x) => (
+      <details name="trabajo">
+        <summary><span class="row__name">{x.name}</span><span class="kind">{x.kind}</span></summary>
+        <div class="more">
+          {x.logo && <span class="logo" style={`--src:url(/clientes/${x.logo}.png)`} aria-hidden="true" />}
+          <p>{x.text}</p>
+        </div>
+      </details>
+    ))}
+  </div>
+</section>
+<style>
+  .work { padding-block: 4rem 9rem; interpolate-size: allow-keywords; }
+  .rows { margin-top: 3.5rem; }
+  summary { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-block: 0.55rem; cursor: pointer; list-style: none; transition: color 0.25s; }
+  summary::-webkit-details-marker { display: none; }
+  .row__name { --w: 110; font: 800 clamp(1.45rem, 5vw, 4.6rem)/1.08 var(--display); font-stretch: calc(var(--w) * 1%); letter-spacing: -0.015em; }
+  .kind { color: #b5b5b5; text-align: right; }
+  summary:hover, details[open] summary { color: var(--orange); }
+  details::details-content { height: 0; overflow: clip; transition: height 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), content-visibility 0.5s allow-discrete; }
+  details[open]::details-content { height: auto; }
+  .more { padding: 0.4rem 0 2rem; max-width: 42rem; font-size: 1.2rem; }
+  .logo { width: 13rem; height: 3.4rem; margin-bottom: 1rem; }
+</style>

@@ -1,0 +1,15 @@
+---
+import anchos from '../content/anchos.json';
+interface Props { lines: string[]; as?: 'h1' | 'h2'; class?: string; cap?: string; stretch?: boolean }
+const { lines, as: Tag = 'h2', class: cls = '', cap, stretch = true } = Astro.props;
+// Ancho exacto de la línea más larga, en em, para que siempre quepa. Ver tests/anchos.mjs.
+const w = anchos as Record<string, number>;
+const ancho = (ls: string[]) => Math.max(...ls.map((l) => [...l].reduce((a, c) => a + (w[c] ?? 1) - 0.02, 0))).toFixed(2);
+// Una barra | en el texto marca dónde se parte la línea en pantallas angostas.
+const segs = lines.map((l) => l.split('|'));
+const n = ancho(lines.map((l) => l.replace('|', '')));
+const nm = ancho(segs.flat().map((s) => s.trim()));
+---
+<Tag class:list={['title', cls]} style={`--wide:${n};--narrow:${nm};${cap ? `--cap:${cap}` : ''}`} data-stretch={stretch ? '' : undefined}>
+  {segs.map((s) => <><span class="line">{s.map((x) => <span class="seg">{x}</span>)}</span>{' '}</>)}
+</Tag>

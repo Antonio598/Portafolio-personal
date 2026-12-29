@@ -1,0 +1,55 @@
+---
+import '@fontsource-variable/anybody/standard.css';
+import '@fontsource-variable/instrument-sans/standard.css';
+import '../styles/global.css';
+import { config } from '../config';
+import { legal } from '../content/legal';
+import Logo from '../components/Logo.astro';
+export const getStaticPaths = () => legal.map((l) => ({ params: { legal: l.slug }, props: { l } }));
+const { l } = Astro.props;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{l.es}, GrowVibe</title>
+    <link rel="canonical" href={`${config.dominio}/${l.slug}/`} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  </head>
+  <body class="wrap">
+    <header><a href="/" aria-label="GrowVibe, ir al inicio"><Logo /></a></header>
+    <main>
+      <h1>{l.es}</h1>
+      <p class="date">Última actualización: {l.fecha}</p>
+      {l.intro && <p>{l.intro}</p>}
+      {l.secciones.map((s) => (
+        <section>
+          <h2>{s.h}</h2>
+          {s.p && <p>{s.p}</p>}
+          {s.datos && <ul>{s.datos.map(([k, v]) => <li><strong>{k}:</strong> {v.includes('@') ? <a href={`mailto:${v}`}>{v}</a> : v}</li>)}</ul>}
+        </section>
+      ))}
+    </main>
+    <footer>
+      <a href="/">Volver al inicio</a>
+      {legal.map((x) => <a href={`/${x.slug}`} aria-current={x.slug === l.slug ? 'page' : undefined}>{x.es}</a>)}
+    </footer>
+  </body>
+</html>
+<style>
+  body { min-height: 100svh; display: flex; flex-direction: column; }
+  header { padding-block: 1.2rem; }
+  header a { display: inline-block; }
+  header :global(.gv) { height: 2.1rem; width: auto; }
+  main { flex: 1; max-width: 42rem; padding-block: clamp(3rem, 9vw, 7rem) 5rem; }
+  h1 { font: 800 clamp(1.8rem, 6vw, 3.6rem)/1.02 var(--display); font-stretch: 125%; letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: break-word; }
+  h2 { font-size: 1.35rem; line-height: 1.3; font-weight: 650; margin: 2.6rem 0 0.6rem; }
+  .date { margin-block: 1.2rem 2rem; color: #595959; }
+  ul { margin-top: 0.8rem; }
+  li { overflow-wrap: anywhere; }
+  footer { display: flex; flex-wrap: wrap; gap: 0.2rem 2rem; padding-block: 1.4rem; border-top: 1px solid #000; }
+  footer a { padding-block: 0.5rem; font-size: 1rem; font-weight: 500; text-underline-offset: 0.3em; }
+  [aria-current] { text-decoration: none; }
+</style>
