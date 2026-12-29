@@ -6,6 +6,8 @@
 
 **Tus datos** (WhatsApp, Fiverr, Upwork, correo, foto, dominio): `src/config.ts`. Lo que dejes vacío no aparece.
 
+**Sol:** cada escena le reserva su lugar con `<Sky />` (la caja `.slot`), así nunca queda detrás del texto.
+
 **Textos:** `src/content/es.ts` y `src/content/en.ts`. Una barra `|` en un título indica dónde se parte en móvil.
 
 **Imagen para compartir:** si cambias la portada, corre `node tests/og.mjs` con `npm run preview` abierto y vuelve a generar el sitio. El dominio (`https://growvibe.space`) está en `src/config.ts`; WhatsApp y redes lo necesitan para mostrarla.

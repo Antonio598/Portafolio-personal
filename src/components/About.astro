@@ -8,20 +8,19 @@ const links = [
   { href: config.upwork, label: 'Upwork' },
 ].filter((l) => l.href);
 ---
-<section id="israel" class="about wrap" data-theme="day" data-sun="0.5 -0.5 0.3 0" data-sun-narrow="0.5 -0.5 0.3 0">
-  <Title lines={t.about.title} cap="9rem" />
-  <div class:list={['cols', config.foto && 'has-photo']}>
-    <p class="about__text">{(t.about.text.match(/\S+(?: \S+)?/g) ?? []).map((w) => <><span class="word">{w}</span>{' '}</>)}</p>
+<section id="israel" class="split block wrap" data-theme="day">
+  <div>
+    <Title lines={t.about.title} />
     {config.foto && <img src={config.foto} alt={t.about.photoAlt} loading="lazy" />}
   </div>
-  {links.length > 0 && <ul>{links.map((l) => <li><a href={l.href} target="_blank" rel="noopener">{l.label}</a></li>)}</ul>}
+  <div>
+    <p class="about__text">{t.about.text}</p>
+    {links.length > 0 && <ul>{links.map((l) => <li><a href={l.href} target="_blank" rel="noopener">{l.label}</a></li>)}</ul>}
+  </div>
 </section>
 <style>
-  .about { padding-block: clamp(8rem, 16vw, 14rem) 8rem; }
-  .about__text { margin-top: 3rem; max-width: 62rem; font-size: clamp(1.5rem, 2.9vw, 2.7rem); line-height: 1.32; font-weight: 500; letter-spacing: -0.01em; }
-  .has-photo { display: grid; gap: 3rem; align-items: start; }
-  img { filter: grayscale(1); width: 100%; margin-top: 3rem; }
-  ul { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin-top: 2.5rem; }
-  a { display: inline-block; padding-block: 0.6rem; font-size: 1.25rem; font-weight: 600; text-underline-offset: 0.3em; }
-  @media (min-width: 900px) { .has-photo { grid-template-columns: 1.7fr 1fr; } }
+  .about__text { max-width: 40rem; font-size: clamp(1.2rem, 1.75vw, 1.65rem); line-height: 1.5; font-weight: 500; text-wrap: pretty; }
+  img { filter: grayscale(1); width: min(100%, 24rem); margin-top: 2rem; }
+  ul { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin-top: 1.6rem; }
+  a { display: inline-block; padding-block: 0.6rem; font-size: 1.15rem; font-weight: 600; text-underline-offset: 0.3em; }
 </style>

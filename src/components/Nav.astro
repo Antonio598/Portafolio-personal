@@ -11,6 +11,13 @@ const { t } = Astro.props as { t: Content };
   </nav>
   <a class="nav__lang" href={t.otherLang.href} hreflang={t.otherLang.code} lang={t.otherLang.code}>{t.otherLang.label}</a>
   <a class="nav__cta" href={waLink(t.waMessage)} target="_blank" rel="noopener">{t.nav.cta}</a>
+  <details class="menu">
+    <summary aria-label={t.nav.menu}><i></i><i></i></summary>
+    <ul>
+      {t.nav.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      <li><a href={t.otherLang.href} hreflang={t.otherLang.code} lang={t.otherLang.code}>{t.otherLang.label}</a></li>
+    </ul>
+  </details>
 </header>
 <style>
   .nav { position: fixed; inset: 0 0 auto; z-index: 10; display: flex; align-items: center; gap: clamp(1rem, 2.4vw, 2.2rem); height: 4.5rem; transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
@@ -22,9 +29,22 @@ const { t } = Astro.props as { t: Content };
   .nav__name :global(.gv) { height: 2.1rem; width: auto; }
   /* En pantallas chicas queda solo el símbolo. */
   @media (max-width: 560px) { .nav__name :global(.gv) { width: 2.4rem; height: 2.4rem; } }
-  ul { display: flex; gap: clamp(1rem, 2.4vw, 2.2rem); }
-  ul a, .nav__lang { background: linear-gradient(currentColor, currentColor) 0 80% / 0 2px no-repeat; transition: background-size 0.35s; }
-  ul a:hover, .nav__lang:hover { background-size: 100% 2px; }
+  nav ul { display: flex; gap: clamp(1rem, 2.4vw, 2.2rem); }
+  nav ul a, .nav__lang { background: linear-gradient(currentColor, currentColor) 0 80% / 0 2px no-repeat; transition: background-size 0.35s; }
+  nav ul a:hover, .nav__lang:hover { background-size: 100% 2px; }
   .nav .nav__cta { background: var(--fg); color: var(--bg); padding: 0.55rem 1.1rem; border-radius: 99px; }
-  @media (max-width: 860px) { nav { display: none; } }
+  .menu { display: none; }
+  @media (max-width: 899px) {
+    .nav { height: 4rem; }
+    nav, .nav .nav__lang { display: none; }
+    .menu { display: block; }
+    .menu summary { display: grid; place-content: center; gap: 7px; width: 2.9rem; height: 2.9rem; margin-right: -0.7rem; cursor: pointer; list-style: none; }
+    .menu summary::-webkit-details-marker { display: none; }
+    .menu i { width: 1.6rem; height: 2.5px; background: currentColor; transition: transform 0.3s; }
+    .menu[open] i:first-child { transform: translateY(4.75px) rotate(45deg); }
+    .menu[open] i:last-child { transform: translateY(-4.75px) rotate(-45deg); }
+    .menu ul { position: absolute; inset: 100% 0 auto; padding: 0.5rem var(--gutter) 1.8rem; background: var(--bg); border-bottom: 1px solid; }
+    .nav .menu ul a { display: block; padding-block: 0.75rem; font: 700 1.5rem var(--display); font-stretch: 100%; }
+    .nav:has(.menu[open]) { background: var(--bg); }
+  }
 </style>

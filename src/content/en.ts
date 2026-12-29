@@ -12,6 +12,7 @@ const en: Content = {
   skip: 'Skip to content',
   nav: {
     label: 'Main',
+    menu: 'Menu',
     links: [
       { href: '#casos', label: 'Case studies' },
       { href: '#agentes', label: 'AI agents' },

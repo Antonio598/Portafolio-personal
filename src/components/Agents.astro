@@ -4,7 +4,7 @@ import Title from './Title.astro';
 const { t } = Astro.props as { t: Content };
 const a = t.agents;
 ---
-<section id="agentes" class="agents wrap" data-theme="night" data-sun="0.8 -0.34 0.3 0.08" data-sun-narrow="0.7 -0.3 0.36 0.05">
+<section id="agentes" class="agents block wrap" data-theme="night">
   <Title lines={a.title} />
   <p class="intro">{a.text}</p>
   <div class="agents__stage">
@@ -30,27 +30,34 @@ const a = t.agents;
   </div>
 </section>
 <style>
-  .agents { padding-block: clamp(7rem, 14vw, 12rem); }
-  .intro { margin-top: 1.4rem; font-size: 1.3rem; }
-  .agents__stage { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 7vw, 8rem); margin-top: 4rem; }
+  .intro { margin-top: 1rem; font-size: 1.2rem; }
+  .agents__stage { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(3rem, 6vw, 7rem); margin-top: 3rem; }
   .agents__stage > * { min-width: 0; }
-  [role='tab'] { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 1rem 0; color: #b5b5b5; transition: color 0.3s; }
-  [role='tab'] b { display: block; font: 700 clamp(1.5rem, 2.7vw, 2.5rem)/1.1 var(--display); font-stretch: 75%; transition: font-stretch 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); white-space: nowrap; }
+  [role='tab'] { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 0.75rem 0; color: #b5b5b5; transition: color 0.3s; }
+  [role='tab'] b { display: block; font: 700 clamp(1.15rem, 2vw, 2rem)/1.15 var(--display); font-stretch: 75%; transition: font-stretch 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); white-space: nowrap; }
   [role='tab'] span { font-size: 1rem; }
   [role='tab']:hover { color: #fff; }
   [role='tab'][aria-selected='true'] { color: #fff; }
   [role='tab'][aria-selected='true'] b { color: var(--orange); font-stretch: 105%; }
   .vh { position: absolute; clip-path: inset(50%); }
   .chat { display: grid; gap: 0.6rem; margin-top: 1.6rem; }
-  .msg { max-width: 82%; padding: 0.8rem 1.15rem; border-radius: 1.3rem; line-height: 1.4; }
+  .msg { max-width: min(82%, 30rem); padding: 0.8rem 1.15rem; border-radius: 1.3rem; line-height: 1.4; }
   .c { justify-self: start; background: #262626; border-bottom-left-radius: 0.2rem; transform-origin: 0 100%; }
   .a { justify-self: end; background: var(--orange); color: #000; font-weight: 500; border-bottom-right-radius: 0.2rem; transform-origin: 100% 100%; }
-  .wave { display: flex; align-items: center; gap: 3px; height: 4.5rem; margin-top: 1.4rem; }
+  .wave { display: flex; align-items: center; gap: 3px; height: 3.5rem; margin-top: 1.2rem; }
   .wave i { flex: 1; height: calc(var(--h) * 100%); background: var(--orange); transform: scaleY(0.12); }
   .talking .wave i { animation: talk 0.9s calc(var(--d) * -1) ease-in-out infinite alternate; }
   @keyframes talk { to { transform: scaleY(1); } }
   .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.4rem; margin-top: 1.5rem; }
   .replay { min-height: 2.9rem; padding: 0.5rem 1.2rem; border: 2px solid #fff; border-radius: 99px; background: none; font-weight: 600; }
   .replay:hover { background: #fff; color: #000; }
-  @media (max-width: 860px) { .agents__stage { grid-template-columns: 1fr; } [role='tab'] { padding-block: 0.7rem; } }
+  @media (max-width: 899px) {
+    .agents__stage { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; margin-top: 1.8rem; }
+    [role='tablist'] { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    [role='tab'] { padding: 0.7rem 0.9rem; min-height: 3.4rem; border: 1px solid #4a4a4a; border-radius: 0.9rem; }
+    [role='tab'] b, [role='tab'][aria-selected='true'] b { white-space: normal; font-size: 1.02rem; font-stretch: 80%; }
+    [role='tab'][aria-selected='true'] { border-color: var(--orange); }
+    [role='tab'] span { display: none; }
+    .msg { max-width: 88%; }
+  }
 </style>

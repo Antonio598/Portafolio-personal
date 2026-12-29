@@ -39,20 +39,20 @@ const list = [
 <style>
   .cases { background: #000; color: #fff; }
   .case { background: #000; border-top: 1px solid #333; }
-  .case__in { display: grid; gap: 2.5rem; padding-block: 4.5rem; align-items: center; }
+  .case__in { display: grid; gap: 2.5rem; padding-block: 3.5rem; align-items: center; }
   .case__in > * { min-width: 0; }
-  .logo { width: 15rem; height: 4.4rem; }
-  .name { font: 800 clamp(1.5rem, 2.2vw, 2rem)/1.1 var(--display); font-stretch: 115%; }
+  .logo { width: 12rem; height: 3.5rem; }
+  .name { font: 800 clamp(1.3rem, 1.7vw, 1.6rem)/1.15 var(--display); font-stretch: 115%; }
   .vh { position: absolute; clip-path: inset(50%); }
   .kind { color: #b5b5b5; margin-top: 0.5rem; }
-  h3 { font: 700 clamp(2rem, 4.1vw, 4.4rem)/1.02 var(--display); font-stretch: 88%; letter-spacing: -0.015em; margin-top: 1.6rem; text-wrap: balance; }
-  .body { margin-top: 1.3rem; font-size: clamp(1.125rem, 1.4vw, 1.35rem); max-width: 34rem; color: #dcdcdc; text-wrap: pretty; }
-  .result { margin-top: 1.3rem; max-width: 30rem; color: var(--orange); font-size: clamp(1.25rem, 1.6vw, 1.5rem); line-height: 1.35; text-wrap: balance; font-weight: 600; }
+  h3 { font: 700 clamp(1.7rem, 3vw, 3.2rem)/1.06 var(--display); font-stretch: 88%; letter-spacing: -0.015em; margin-top: 1.3rem; text-wrap: balance; }
+  .body { margin-top: 1.3rem; font-size: clamp(1.05rem, 1.2vw, 1.2rem); max-width: 34rem; color: #dcdcdc; text-wrap: pretty; }
+  .result { margin-top: 1.3rem; max-width: 30rem; color: var(--orange); font-size: clamp(1.15rem, 1.35vw, 1.35rem); line-height: 1.35; text-wrap: balance; font-weight: 600; }
   figcaption { margin-top: 1rem; }
   @media (min-width: 900px) { .case__in { grid-template-columns: 1fr 1fr; gap: clamp(3rem, 7vw, 8rem); } }
   @media (min-width: 900px) and (min-height: 680px) {
     .case { position: sticky; top: 0; height: 100vh; overflow: clip; }
     .case { will-change: transform; }
-    .case__in { height: 100%; padding-block: 3rem; will-change: transform, opacity; }
+    .case__in { height: 100%; padding-block: 4.5rem 2rem; will-change: transform, opacity; }
   }
 </style>

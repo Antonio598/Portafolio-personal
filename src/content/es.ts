@@ -10,6 +10,7 @@ const es = {
   skip: 'Saltar al contenido',
   nav: {
     label: 'Principal',
+    menu: 'Menú',
     links: [
       { href: '#casos', label: 'Casos' },
       { href: '#agentes', label: 'Agentes de IA' },

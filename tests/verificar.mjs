@@ -60,8 +60,34 @@ tasks.push(async () => {
   await p.click('.cal button:nth-child(8)'); ok((await p.textContent('[data-streak]')).startsWith('8'), 'racha de 8');
   await p.focus('#tab-katayak'); await p.keyboard.press('ArrowDown');
   ok(await p.isVisible('#panel-buggy') && !(await p.isVisible('#panel-katayak')), 'pestañas con flechas');
-  await p.click('summary >> nth=0'); ok(await p.waitForSelector('details[open] .more', { state: 'visible', timeout: 3000 }).then(() => true, () => false), 'fila de trabajo se abre');
-  ok(await p.evaluate(() => [...document.querySelectorAll('.word')].every((e) => getComputedStyle(e).opacity === '1')), 'movimiento reducido: todo visible');
+  await p.click('.work summary >> nth=0'); ok(await p.waitForSelector('details[open] .more', { state: 'visible', timeout: 3000 }).then(() => true, () => false), 'fila de trabajo se abre');
+  ok(await p.evaluate(() => [...document.querySelectorAll('.title, .about__text, .hero__body > *')].every((e) => { const s = getComputedStyle(e); return s.opacity === '1' && s.visibility === 'visible'; })), 'movimiento reducido: todo visible');
+  await p.close();
+});
+// Composición: el sol en su espacio, títulos que caben y botón principal a la vista sin bajar.
+for (const [width, height] of [[1920, 950], [1536, 730], [1366, 650], [1280, 720], [1024, 768], [768, 1024], [430, 800], [390, 700], [360, 640], [320, 568]]) tasks.push(async () => {
+  const p = await open('/', { viewport: { width, height } });
+  await p.waitForTimeout(1500);
+  const mal = await p.evaluate(() => {
+    const out = [], caja = (e) => e.getBoundingClientRect(), cruza = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
+    for (const h of document.querySelectorAll('.sky-host')) {
+      const s = caja(h.querySelector('.slot'));
+      for (const e of h.querySelectorAll('.line, p, .btn, .second')) if (cruza(s, caja(e))) out.push('sol sobre ' + e.textContent.trim().slice(0, 20));
+      if (s.bottom > caja(h).bottom + 2) out.push('sol fuera de ' + (h.id || h.className));
+    }
+    if (caja(document.querySelector('.hero .btn')).bottom > innerHeight) out.push('botón fuera de la primera pantalla');
+    if (caja(document.querySelector('.hero__name')).top < caja(document.querySelector('.nav')).bottom) out.push('nombre bajo el menú');
+    for (const c of document.querySelectorAll('.case')) if (getComputedStyle(c).position === 'sticky' && c.querySelector('.case__in').scrollHeight > innerHeight + 1) out.push('caso cortado: ' + c.querySelector('.name').textContent + ' ' + c.querySelector('.case__in').scrollHeight);
+    return out;
+  });
+  ok(!mal.length, `composición ${width}x${height} ${mal.join(', ')}`);
+  await p.close();
+});
+tasks.push(async () => {
+  const p = await open('/', { viewport: { width: 390, height: 780 } });
+  await p.click('.menu summary'); ok(await p.isVisible('.menu a[href="#agentes"]'), 'menú móvil abre');
+  await p.click('.menu a[href="#agentes"]');
+  ok(await p.waitForFunction(() => !document.querySelector('.menu').open && Math.abs(document.querySelector('#agentes').getBoundingClientRect().top) < 120, null, { timeout: 12000 }).then(() => true, () => false), 'menú móvil lleva a su sección y se cierra');
   await p.close();
 });
 for (const path of ['/privacy', '/terms', '/cookies', '/legal']) tasks.push(async () => {

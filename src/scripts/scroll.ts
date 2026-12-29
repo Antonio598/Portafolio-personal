@@ -1,7 +1,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import { createSun, type Sun, type SunState } from './sun';
+import { createSun, type Sun } from './sun';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -11,82 +11,81 @@ const $$ = <T extends HTMLElement>(s: string, el: ParentNode = document) => [...
 
 /* ---------- Sol y paso del día ---------- */
 
-const KEYS = ['x', 'y', 'r', 'h', 'multi'] as const;
-const parse = (s: string): SunState => {
-  const [x, y, r, h, multi = 0] = s.split(' ').map(Number);
-  return { x, y, r, h, multi };
-};
-
+/**
+ * Un solo lienzo que se muda a la escena visible. Al vivir dentro de ella se desplaza
+ * junto con el texto, y el sol ocupa el espacio que la sección le reservó (.slot).
+ */
 function startSky() {
-  const canvas = document.querySelector<HTMLCanvasElement>('#sky')!;
+  const canvas = document.createElement('canvas');
+  canvas.id = 'sky';
+  canvas.setAttribute('aria-hidden', 'true');
   let sun: Sun | null = null;
-
-  const scenes = $$('[data-sun]');
-  const covers = document.querySelector<HTMLElement>('[data-cover]');
-  let stops: { at: number; s: SunState }[] = [];
-  let cover = { top: Infinity, bottom: Infinity };
   let vh = innerHeight;
   let y = scrollY;
   let themes: { top: number; theme: string }[] = [];
+  let scenes: ReturnType<typeof read>[] = [];
+  let live: (typeof scenes)[number] | undefined;
 
+  const read = (slot: HTMLElement) => {
+    const host = slot.closest<HTMLElement>('.sky-host')!;
+    const track = (slot.closest<HTMLElement>('[data-track]') ?? host).getBoundingClientRect();
+    const a = host.getBoundingClientRect();
+    const b = slot.getBoundingClientRect();
+    const row = 'row' in slot.dataset;
+    return {
+      host, row, mode: slot.dataset.skySlot,
+      from: Number(slot.dataset.from), to: Number(slot.dataset.to),
+      top: track.top + scrollY, height: track.height,
+      // En fila caben cuatro soles; solo, el sol y su reflejo llenan el espacio.
+      x: b.left - a.left + (row ? b.width * 0.87 : b.width / 2),
+      h: a.bottom - b.top - b.height * 0.5,
+      r: row ? Math.min(b.width * 0.112, b.height * 0.4) : Math.min(b.width * 0.46, b.height * 0.4),
+    };
+  };
   const measure = () => {
-    const narrow = innerWidth < 800;
-    stops = scenes.map((el) => {
-      const b = el.getBoundingClientRect();
-      const at = el.dataset.sunAt === 'top' ? 0 : b.top + scrollY + b.height / 2 - innerHeight / 2;
-      return { at: Math.max(0, at), s: parse((narrow && el.dataset.sunNarrow) || el.dataset.sun!) };
-    });
+    vh = innerHeight;
+    scenes = $$('[data-sky-slot]').map(read);
+    live = live && scenes.find((s) => s.host === live!.host);
     themes = $$('[data-theme]').map((el) => ({
       top: el.getBoundingClientRect().top + scrollY + Number(el.dataset.themeShift || 0) * innerHeight,
       theme: el.dataset.theme!,
     }));
-    vh = innerHeight;
-    if (covers) {
-      const b = covers.getBoundingClientRect();
-      cover = { top: b.top + scrollY, bottom: b.bottom + scrollY };
-    }
     sun?.resize();
   };
 
-  const target = (y: number): SunState => {
-    let i = stops.findIndex((p) => p.at > y);
-    if (i === -1) return stops[stops.length - 1].s;
-    if (i === 0) return stops[0].s;
-    const a = stops[i - 1];
-    const b = stops[i];
-    const k = gsap.utils.clamp(0, 1, (y - a.at) / (b.at - a.at || 1));
-    const out = { ...a.s };
-    for (const key of KEYS) out[key] = a.s[key] + (b.s[key] - a.s[key]) * k;
-    return out;
+  const { clamp } = gsap.utils;
+  const target = (s: (typeof scenes)[number]) => {
+    const p = clamp(0, 1, s.mode === 'leave' ? (y - s.top) / s.height : s.mode === 'stick' ? (y - s.top) / (s.height - vh) : (y + vh - s.top) / vh);
+    return { up: s.from + (s.to - s.from) * p, multi: s.row ? (calm ? 1 : clamp(0, 1, p * 2.2 - 1.1)) : 0 };
   };
 
-  measure();
-  const now = target(scrollY);
-  if (!calm && scrollY < 50) now.y -= 0.55;
+  let up = 0;
+  let multi = 0;
   let night = 0;
   let theme = '';
-  const mouse = { x: 0.5, y: 0.5, stir: 0 };
-  let stir = 0;
   let dirty = true;
-
+  const mouse = { x: 0, y: 0, stir: 0 };
+  let stir = 0;
   addEventListener('pointermove', (e) => {
-    mouse.x = e.clientX / innerWidth;
-    mouse.y = 1 - e.clientY / innerHeight;
+    if (!live || e.pointerType === 'touch') return;
+    const b = canvas.getBoundingClientRect();
+    mouse.x = e.clientX - b.left;
+    mouse.y = b.bottom - e.clientY;
     stir = 1;
   }, { passive: true });
   ScrollTrigger.addEventListener('refresh', () => { measure(); dirty = true; });
-  // La posición se guarda aquí: leer el DOM en cada cuadro obliga a recalcular la página.
   addEventListener('scroll', () => { y = scrollY; dirty = true; }, { passive: true });
+  measure();
   const boot = () => createSun(canvas).then((s) => {
     if (!s) return;
     sun = s;
     root.classList.add('gl');
-    sun.resize();
     dirty = true;
   });
   if (document.readyState === 'complete') boot();
   else addEventListener('load', boot);
 
+  let first = true;
   let since = 0;
   gsap.ticker.add((time, delta) => {
     if (document.hidden) return;
@@ -99,20 +98,42 @@ function startSky() {
       dirty = true;
     }
     if (!sun) return;
-    if (y >= cover.top && y + vh <= cover.bottom) return;
+    // La escena que más se ve. Fuera de ellas no se dibuja nada.
+    let best = 0;
+    let now: typeof live;
+    for (const s of scenes) {
+      const seen = Math.min(y + vh, s.top + s.height) - Math.max(y, s.top);
+      if (seen > best) { best = seen; now = s; }
+    }
+    if (!now) return;
+    if (now !== live) {
+      const moved = now.host !== live?.host;
+      live = now;
+      if (moved) {
+        now.host.prepend(canvas);
+        sun.resize();
+        const t = target(now);
+        up = first && !calm && y < 50 ? -1.3 : t.up;
+        multi = t.multi;
+        night = +(theme === 'night');
+        first = false;
+      }
+      dirty = true;
+    }
     if (calm && !dirty) return;
     // En pantallas de 120 o 144 Hz basta con dibujar el sol un cuadro sí y otro no.
     since += delta;
     if (since < 12) return;
     const dt = Math.min(since, 100);
     since = 0;
-    const to = target(y);
-    const k = calm ? 1 : 1 - Math.exp(-dt / 170);
-    for (const key of KEYS) now[key] += (to[key] - now[key]) * k;
-    night = calm ? +(theme === 'night') : gsap.utils.clamp(0, 1, night + ((theme === 'night' ? 1 : -1) * dt) / 260);
+    const to = target(now);
+    const k = calm ? 1 : 1 - Math.exp(-dt / 200);
+    up += (to.up - up) * k;
+    multi += (to.multi - multi) * k;
+    night = calm ? +(theme === 'night') : clamp(0, 1, night + ((theme === 'night' ? 1 : -1) * dt) / 260);
     mouse.stir += (stir - mouse.stir) * 0.06;
     stir *= 0.985;
-    sun.draw(now, night, calm ? 2 : time, calm ? { x: 0, y: 0, stir: 0 } : mouse);
+    sun.draw({ x: now.x, y: now.h + up * now.r, r: now.r, h: now.h, multi }, night, calm ? 2 : time, calm ? { x: 0, y: 0, stir: 0 } : mouse);
     dirty = false;
   });
 }
@@ -121,11 +142,15 @@ function startSky() {
 
 function startNav() {
   const nav = document.querySelector<HTMLElement>('.nav')!;
+  const menu = nav.querySelector<HTMLDetailsElement>('.menu')!;
+  menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) { menu.open = false; (document.activeElement as HTMLElement)?.blur(); } });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') menu.open = false; });
+  addEventListener('pointerdown', (e) => { if (!nav.contains(e.target as Node)) menu.open = false; });
   let last = scrollY;
   addEventListener('scroll', () => {
     const y = scrollY;
     if (Math.abs(y - last) < 6) return;
-    nav.classList.toggle('nav--away', y > last && y > 200 && !nav.contains(document.activeElement));
+    nav.classList.toggle('nav--away', y > last && y > 200 && !menu.open && !nav.contains(document.activeElement));
     nav.classList.toggle('nav--solid', y > 200);
     last = y;
   }, { passive: true });
@@ -143,19 +168,10 @@ function startMotion() {
   // El nombre se estira como una sombra al caer el sol.
   gsap.from('.hero__name .line', { '--w': 50, duration: 1.7, ease: 'expo.out', stagger: 0.12 });
   gsap.from('.hero__body > *', { autoAlpha: 0, duration: 0.8, delay: 0.7, stagger: 0.12 });
-  gsap.to('.hero__name', {
-    yPercent: -18,
-    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
-  });
 
-  for (const h of $$('[data-stretch]')) {
-    gsap.fromTo($$('.line', h), { '--w': 50 }, {
-      '--w': 125,
-      snap: { '--w': 1 },
-      ease: 'power1.out',
-      stagger: 0.15,
-      scrollTrigger: { trigger: h, start: 'top 95%', end: 'top 35%', scrub: 0.6 },
-    });
+  // Los demás títulos se abren una sola vez, con todos sus renglones al mismo tiempo.
+  for (const h of $$('h2.title')) {
+    gsap.from($$('.line', h), { '--w': 85, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 88%', once: true } });
   }
 
   // Resultados
@@ -167,20 +183,19 @@ function startMotion() {
       v: end,
       ease: 'none',
       onUpdate: () => { money.textContent = Math.round(o.v / 100) * 100 === end ? end.toLocaleString('en-US') : (Math.round(o.v / 100) * 100).toLocaleString('en-US'); },
-      scrollTrigger: { trigger: money, start: 'top 90%', end: 'top 45%', scrub: 0.5 },
+      scrollTrigger: { trigger: money, start: 'top 100%', end: 'top 72%', scrub: 0.3 },
     });
   }
   const crowd = $$('.crowd svg');
   if (crowd.length) {
-    gsap.timeline({ scrollTrigger: { trigger: '.crowd', start: 'top 72%', end: 'top 25%', scrub: 0.5 } })
-      .to(crowd.slice(1).reverse(), { yPercent: 40, opacity: 0.12, stagger: 0.12, duration: 0.4 })
-      .to('.people__to', { '--w': 125, duration: 0.6 }, '<0.5');
+    gsap.timeline({ scrollTrigger: { trigger: '.crowd', start: 'top 88%', end: 'top 55%', scrub: 0.3 } })
+      .to(crowd.slice(1).reverse(), { yPercent: 40, opacity: 0.12, stagger: 0.12, duration: 0.4 });
   }
   for (const el of $$('[data-units]')) {
     gsap.fromTo(el, { '--p': 0 }, {
       '--p': 1,
       ease: 'none',
-      scrollTrigger: { trigger: el, start: 'top 88%', end: 'top 35%', scrub: 0.4 },
+      scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 62%', scrub: 0.3 },
     });
   }
 
@@ -190,34 +205,13 @@ function startMotion() {
     const cases = $$('.case');
     cases.slice(0, -1).forEach((c, i) => {
       gsap.to(c.querySelector('.case__in'), {
-        scale: 0.9,
-        opacity: 0.15,
+        scale: 0.94,
+        opacity: 0.35,
         ease: 'none',
         scrollTrigger: { trigger: cases[i + 1], start: 'top bottom', end: 'top top', scrub: true },
       });
     });
   });
-
-  // Filas de trabajo: el nombre se ensancha al pasar por el centro
-  for (const n of $$('.row__name')) {
-    gsap.fromTo(n, { '--w': 60 }, {
-      '--w': 110,
-      snap: { '--w': 2 },
-      ease: 'none',
-      scrollTrigger: { trigger: n, start: 'top 100%', end: 'top 60%', scrub: 0.4 },
-    });
-  }
-
-  // Sobre mí: el texto se enciende palabra por palabra
-  const words = $$('.about__text .word');
-  if (words.length) {
-    gsap.fromTo(words, { opacity: 0.22 }, {
-      opacity: 1,
-      stagger: 0.05,
-      ease: 'none',
-      scrollTrigger: { trigger: '.about__text', start: 'top 80%', end: 'bottom 55%', scrub: 0.4 },
-    });
-  }
 }
 
 startNav();

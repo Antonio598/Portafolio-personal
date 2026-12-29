@@ -1,0 +1,10 @@
+---
+/**
+ * El lugar del sol dentro de una escena. La sección coloca .slot con CSS y el sol
+ * se dibuja justo ahí, así que nunca queda detrás del texto. Va dentro de un contenedor .sky-host.
+ * from/to: altura del centro sobre el horizonte, en radios. mode: cuándo avanza (ver scroll.ts).
+ */
+interface Props { mode: 'leave' | 'stick' | 'enter'; from: number; to: number; row?: boolean }
+const { mode, from, to, row } = Astro.props;
+---
+<div class:list={['slot', row && 'slot--row']} data-sky-slot={mode} data-from={from} data-to={to} data-row={row ? '' : undefined} aria-hidden="true"></div>
