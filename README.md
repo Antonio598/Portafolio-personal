@@ -13,3 +13,5 @@
 **Páginas legales:** `src/content/legal.ts`.
 
 **Logo:** carpeta `marca/`, en SVG y PNG para fondo claro, fondo oscuro y una tinta. En la página se usa desde `src/components/Logo.astro`.
+
+**Publicar en EasyPanel:** usa el `Dockerfile` de este repositorio. El contenedor responde en los puertos 80 y 3000 y no necesita variables de entorno.
