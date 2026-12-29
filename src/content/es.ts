@@ -5,7 +5,7 @@ const es = {
   meta: {
     title: 'Israel Antonio Maya Lara, fundador de GrowVibe',
     description:
-      'CRMs, agentes de IA y automatizaciones a la medida. Más de 50 proyectos terminados y más de 127 clientes en México, España y Panamá.',
+      'Apps, CRMs, agentes de IA y automatizaciones a la medida. Más de 50 proyectos terminados y más de 127 clientes en México, España y Panamá.',
   },
   skip: 'Saltar al contenido',
   nav: {
@@ -23,7 +23,7 @@ const es = {
   example: 'Ejemplo ilustrativo',
   hero: {
     name: ['Israel', 'Antonio', 'Maya Lara'],
-    lead: 'Construyo CRMs, agentes de IA y automatizaciones que se encargan del trabajo repetitivo de tu negocio.',
+    lead: 'Construyo apps, CRMs, agentes de IA y automatizaciones que se encargan del trabajo repetitivo de tu negocio.',
     role: 'Fundador de GrowVibe. Más de 50 proyectos terminados y más de 127 clientes.',
     cta: 'Escríbeme por WhatsApp',
     second: 'Ver los casos',
@@ -59,16 +59,16 @@ const es = {
     items: {
       fuel: {
         name: '2day',
-        kind: 'Transportista en Ciudad de México',
+        kind: 'App web para un transportista en Ciudad de México',
         title: 'Cada litro de diésel queda justificado',
-        text: 'El chofer registra la carga con un QR y una foto del odómetro. El sistema calcula los litros que le corresponden, concilia con las gasolineras y guarda una bitácora que nadie puede alterar. La IA entrega métricas y recomendaciones.',
+        text: 'Una app para choferes, coordinadores y gerentes. El chofer registra la carga con un QR y una foto del odómetro. El sistema calcula los litros que le corresponden, concilia con las gasolineras y guarda una bitácora que nadie puede alterar. La IA entrega métricas y recomendaciones.',
         result: 'Cerca de $50,000 MXN ahorrados el primer mes.',
       },
       policy: {
         name: 'Arc Soluciones',
-        kind: 'Aseguradora de flotillas',
+        kind: 'App web para una aseguradora de flotillas',
         title: 'Del documento a la póliza, sin capturar a mano',
-        text: 'Un CRM con IA que automatiza el registro de clientes, las pólizas y la cobranza.',
+        text: 'Una app a la medida, con CRM e IA, que automatiza el registro de clientes, las pólizas y la cobranza.',
         result: 'Alrededor de 500 horas de trabajo ahorradas el primer mes.',
       },
       quote: {

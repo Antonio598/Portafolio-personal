@@ -7,7 +7,7 @@ const en: Content = {
   meta: {
     title: 'Israel Antonio Maya Lara, founder of GrowVibe',
     description:
-      'Custom CRMs, AI agents and automations. More than 50 finished projects and over 127 clients across Mexico, Spain and Panama.',
+      'Custom apps, CRMs, AI agents and automations. More than 50 finished projects and over 127 clients across Mexico, Spain and Panama.',
   },
   skip: 'Skip to content',
   nav: {
@@ -25,7 +25,7 @@ const en: Content = {
   example: 'Illustrative example',
   hero: {
     name: ['Israel', 'Antonio', 'Maya Lara'],
-    lead: 'I build CRMs, AI agents and automations that take the repetitive work off your business.',
+    lead: 'I build apps, CRMs, AI agents and automations that take the repetitive work off your business.',
     role: 'Founder of GrowVibe. More than 50 finished projects and over 127 clients.',
     cta: 'Message me on WhatsApp',
     second: 'See the case studies',
@@ -61,16 +61,16 @@ const en: Content = {
     items: {
       fuel: {
         name: '2day',
-        kind: 'Trucking company in Mexico City',
+        kind: 'Web app for a trucking company in Mexico City',
         title: 'Every liter of diesel is accounted for',
-        text: 'Drivers log each fill-up with a QR code and a photo of the odometer. The system works out how many liters they are due, reconciles with gas stations and keeps a log nobody can alter. AI provides metrics and recommendations.',
+        text: 'An app for drivers, coordinators and managers. Drivers log each fill-up with a QR code and a photo of the odometer. The system works out how many liters they are due, reconciles with gas stations and keeps a log nobody can alter. AI provides metrics and recommendations.',
         result: 'About $50,000 MXN saved in the first month.',
       },
       policy: {
         name: 'Arc Soluciones',
-        kind: 'Fleet insurance',
+        kind: 'Web app for a fleet insurer',
         title: 'From document to policy, with no manual entry',
-        text: 'An AI-powered CRM that automates client registration, policies and collections.',
+        text: 'A custom app with a CRM and AI that automates client registration, policies and collections.',
         result: 'Around 500 hours of work saved in the first month.',
       },
       quote: {
